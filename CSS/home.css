@@ -1,0 +1,998 @@
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/inter-regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/inter-bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('../fonts/outfit-regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Outfit';
+    src: url('../fonts/outfit-bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at top, #0d0d0d 0%, #000 100%);
+    background-color: #000;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d1121e;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff0015;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 20px 0 40px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    background: linear-gradient(to bottom, #fff, #888);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.2rem;
+    max-width: 890px;
+    margin: 60px auto 30px;
+    text-align: left;
+    font-weight: 700;
+    letter-spacing: -1px;
+    position: relative;
+    padding-left: 25px;
+}
+
+h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 80%;
+    background-color: #d1121e;
+    box-shadow: 0 0 10px #d1121e;
+}
+
+a h2:hover,
+a:hover h2 {
+    color: #ff0015;
+    cursor: pointer;
+    text-shadow: 0 0 15px rgba(255, 0, 21, 0.5);
+}
+
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+.header,
+header:not(.header) {
+    background-color: rgba(209, 18, 30, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+    width: 100%;
+    border-bottom: 1px solid rgba(209, 18, 30, 0.2);
+}
+
+.header-logo img,
+header .logo img {
+    height: auto;
+    max-width: none;
+    display: block;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.header-logo a:hover img,
+header .logo a:hover img {
+    opacity: 0.8;
+    transform: scale(0.95);
+}
+
+.header-nav ul,
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 30px;
+}
+
+.header-nav .nav-item,
+header nav a {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 10px 15px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.header-nav .nav-item:hover,
+.header-nav .nav-item.active,
+header nav a:hover,
+header nav a.active {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.header-nav .nav-item::after,
+header nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+    right: 15px;
+    height: 2px;
+    background-color: #d1121e;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    box-shadow: 0 0 8px #d1121e;
+}
+
+.header-nav .nav-item:hover::after,
+.header-nav .nav-item.active::after,
+header nav a:hover::after,
+header nav a.active::after {
+    transform: scaleX(1);
+}
+
+/* Footer */
+.footer,
+footer {
+    background: linear-gradient(to top, rgba(209, 18, 30, 0.1), transparent);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(209, 18, 30, 0.2);
+    text-align: center;
+    padding: 60px 20px;
+    margin-top: 100px;
+}
+
+.footer-nav ul,
+footer ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.footer-nav a,
+footer a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-nav a:hover,
+footer a:hover {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(209, 18, 30, 0.8);
+}
+
+.copyright,
+footer p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+/* bottoni */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 130px 0 50px 0;
+    padding: 0 15px;
+}
+
+.btn {
+    padding: 15px 40px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: inline-block;
+    letter-spacing: 2px;
+    border: 1px solid rgba(209, 18, 30, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.red-btn {
+    background-color: #d1121e;
+    box-shadow: 0 4px 15px rgba(209, 18, 30, 0.3);
+}
+
+.red-btn:hover {
+    background-color: #ff0015;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(209, 18, 30, 0.6);
+    border-color: #fff;
+}
+
+.intro-section,
+.intro-events,
+.intro-interviews,
+.intro-section-album {
+    padding: 20px 0 80px;
+    margin-bottom: 100px;
+    text-align: center;
+    border-bottom: 1px solid rgba(209, 18, 30, 0.1);
+}
+
+.intro-section-album .welcome-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.intro-text-album {
+    text-align: center;
+}
+
+.intro-section .intro-image {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.intro-text {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    text-align: left;
+    font-weight: 400;
+    max-width: 900px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.intro-text-album {
+    font-size: 1rem;
+    line-height: 1.6;
+    text-align: center;
+    font-weight: 500;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Grid */
+.bio-grid,
+.interviews-grid,
+.events-grid,
+.artisti-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 50px 0 150px;
+}
+
+.albums-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-items: center;
+    margin-top: 40px;
+}
+
+.albums-grid.grid-2-cols {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.albums-grid-large {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-items: center;
+    margin-bottom: 60px;
+}
+
+.recent-releases-section,
+.record-section,
+.suggestions-section {
+    margin-top: 80px;
+    margin-bottom: 80px;
+}
+
+.section-title {
+    max-width: 1100px;
+    margin: 40px auto 10px;
+    text-align: left;
+}
+
+.red-strip {
+    width: 100%;
+    height: 4px;
+    background-color: #d1121e;
+    margin: 0 auto 20px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.recent-releases-section .red-strip,
+.record-section .red-strip,
+.suggestions-section .red-strip {
+    margin-left: calc((100% - 1100px) / 2);
+}
+
+@media (max-width: 1200px) {
+
+    .recent-releases-section .red-strip,
+    .record-section .red-strip,
+    .suggestions-section .red-strip {
+        margin-left: 0;
+    }
+
+    .section-title,
+    .red-strip {
+        max-width: 100%;
+        padding-left: 25px;
+    }
+}
+
+/* le card */
+.interview-card,
+.event-card,
+.album-card,
+.bio-card {
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+    width: 100%;
+    max-width: 300px;
+}
+
+.interview-card img,
+.event-card img,
+.bio-card img {
+    width: 100%;
+    height: 270px;
+    max-width: 270px;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.bio-card img {
+    border-radius: 50%;
+}
+
+.event-card img {
+    border-radius: 12px;
+}
+
+.album-card img {
+    width: 100%;
+    height: auto;
+    max-width: 250px;
+    display: block;
+}
+
+.interview-card:hover,
+.event-card:hover,
+.album-card:hover,
+.bio-card:hover {
+    transform: translateY(-10px);
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(209, 18, 30, 0.4);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(209, 18, 30, 0.1);
+}
+
+.interview-card:hover img,
+.event-card:hover img,
+.bio-card:hover img,
+.album-card:hover img {
+    transform: scale(1.05);
+}
+
+.card-text {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    text-align: left;
+    font-weight: 400;
+    margin-top: 15px;
+    width: 100%;
+    padding: 0 5px;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+.card-title {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.bio-card .card-text {
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.album-title {
+    font-size: 1.1rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 15px 10px 5px;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    width: 100%;
+}
+
+.album-subtitle {
+    font-size: 0.9rem;
+    font-weight: 400;
+    padding: 0 5px 15px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ALBUM DETTAGLI */
+.album-details {
+    padding: 40px 0;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.album-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.album-cover {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+}
+
+.album-info h1 {
+    margin: 0;
+    font-size: 2rem;
+    text-align: left;
+}
+
+.release-date {
+    font-size: 1.2rem;
+    color: #ccc;
+    font-weight: 400;
+    margin: 5px 0 0;
+}
+
+.album-description p {
+    font-size: 1rem;
+    line-height: 1.6;
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.album-description h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    text-align: left;
+    color: #fff;
+}
+
+.tracklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tracklist li {
+    font-size: 1rem;
+    line-height: 1.8;
+    border-bottom: 1px solid #333;
+    padding: 10px 0;
+}
+
+/* DETTAGLI BIOGRAFIE */
+.artist-profile {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #b30000;
+    padding-bottom: 20px;
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.profile-info h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 0;
+    text-align: left;
+}
+
+.biography h2 {
+    text-align: left;
+}
+
+.biography p {
+    margin-bottom: 20px;
+    font-size: 1rem;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.biography h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    text-align: left;
+    color: #fff;
+    text-transform: capitalize;
+}
+
+.discography {
+    margin: 50px 0;
+    background-color: #b10000;
+    padding: 20px;
+    width: 100%;
+    border-radius: 4px;
+}
+
+.discography h2 {
+    font-size: 1.5rem;
+    margin: 0 0 20px 0;
+    text-align: left;
+}
+
+.album-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.album-list .album-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    width: 100%;
+}
+
+.album-list .album-card img {
+    width: 120px;
+    height: 120px;
+    min-width: 120px;
+}
+
+.album-list .album-details {
+    padding: 0 0 0 15px;
+    margin: 0;
+    max-width: none;
+}
+
+.album-list .album-title {
+    padding: 0;
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.album-list .album-date {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #ffdada;
+}
+
+.album-link {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: #fff;
+    transition: transform 0.3s ease;
+}
+
+.album-link:hover {
+    transform: translateY(-8px);
+}
+
+.album-link img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+/* sezione delle interviste correlate */
+.related-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: nowrap;
+    margin-top: 30px;
+    width: 100%;
+}
+
+.related-grid .card {
+    flex: 1;
+    max-width: 280px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.related-grid .card:hover {
+    transform: translateY(-8px);
+}
+
+.related-grid .card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.related-grid .card p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    margin-top: 15px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* dettagli pagina interviste */
+.interview {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.bio .bio-card {
+    max-width: 250px;
+    gap: 15px;
+}
+
+.bio .bio-card img {
+    width: 180px;
+    height: 180px;
+    max-width: 180px;
+    margin-bottom: 5px;
+}
+
+.bio-card .bio-name {
+    font-weight: 700;
+    margin: 0;
+}
+
+.interview h1 {
+    font-size: 2.2rem;
+    margin-bottom: 25px;
+    text-align: left;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+}
+
+.interview .author {
+    margin: 10px 0;
+    font-style: italic;
+    font-size: 1rem;
+}
+
+.main-img,
+.inline-img {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.qa h2 {
+    margin-top: 30px;
+    font-size: 1.4rem;
+    color: #f4f4f4;
+    text-align: left;
+}
+
+.qa p,
+.qb p {
+    margin: 10px 0;
+    color: #ddd;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.lista {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: #f4f4f4;
+    margin-left: 30px;
+}
+
+.ultima {
+    margin-bottom: 100px;
+}
+
+/* Hamburger */
+.hamburger-checkbox {
+    display: none;
+}
+
+/* Hamburger stile menù */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.hamburger-menu span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #fff;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.mobile-nav-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 200px;
+    background-color: #000;
+    border: 2px solid #d1121e;
+    z-index: 1000;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    padding: 10px 0;
+    border-radius: 0 0 8px 8px;
+}
+
+.hamburger-checkbox:checked~.mobile-nav-dropdown {
+    display: block;
+}
+
+.mobile-nav-dropdown ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.mobile-nav-dropdown li {
+    width: 100%;
+    text-align: left;
+}
+
+.mobile-nav-dropdown a {
+    display: block;
+    padding: 15px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-nav-dropdown a:hover {
+    background-color: #d1121e;
+}
+
+/* media queries */
+@media (max-width: 768px) {
+
+    .header,
+    header:not(.header) {
+        padding: 10px 15px;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .header-logo img,
+    header .logo img {
+        width: 80px;
+    }
+
+    .header-nav ul,
+    header nav ul {
+        gap: 2px;
+        flex-direction: row;
+    }
+
+    .header-nav .nav-item,
+    header nav a {
+        font-size: 0.75rem;
+        padding: 10px 4px;
+    }
+
+    .intro-text {
+        text-align: left;
+    }
+
+    .intro-section,
+    .intro-events,
+    .intro-interviews,
+    .intro-section-album {
+        margin-bottom: 40px;
+        padding-bottom: 40px;
+    }
+
+    .main-content {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        text-align: center;
+        margin: 10px 0 20px;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+        text-align: left;
+        padding-left: 20px;
+        margin-top: 30px;
+    }
+
+    .section-title {
+        text-align: left;
+        padding-left: 20px;
+    }
+
+    .bio-grid,
+    .interviews-grid,
+    .events-grid,
+    .artisti-grid,
+    .albums-grid,
+    .albums-grid-large {
+        flex-direction: column;
+        align-items: center;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin-bottom: 60px;
+    }
+
+    .album-header,
+    .profile-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .album-info {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .profile-info h1,
+    .album-info h1,
+    .album-info .release-date {
+        text-align: center;
+    }
+
+    .album-cover,
+    .profile-pic {
+        max-width: 250px;
+        margin: 0 auto;
+    }
+
+    .action-buttons {
+        gap: 12px;
+        margin: 20px 0;
+        flex-direction: row;
+    }
+
+    .btn {
+        padding: 10px 15px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
+
+    /* Hamburger menù logica */
+    .header-nav,
+    header:not(.header) nav:not(.mobile-nav-dropdown) {
+        display: none !important;
+    }
+
+    .hamburger-menu {
+        display: flex;
+    }
+
+    .hide-mobile {
+        display: none;
+    }
+}
